@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Luiza e Vinícius | 17.04.2027</title>
+<meta name="description" content="Você está convidado para o nosso casamento. Toque no selo para abrir.">
+<meta property="og:title" content="Maria Luiza e Vinícius">
+<meta property="og:description" content="17 de abril de 2027. Toque no selo para abrir o convite.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://maluevini2027.vercel.app/og.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta property="og:url" content="https://maluevini2027.vercel.app/">
+<meta name="theme-color" content="#f3eae1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ece3; --paper2:#efe5da; --ink:#3c4a2f; --ink2:#55613f; --muted:#7c7f6c;
+  --line:#c9b89a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;line-height:1.5;overflow-x:hidden}
+body.locked{overflow:hidden;height:100dvh}
+
+/* ---------- CAPA ---------- */
+#capa{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--paper);
+  transition:opacity 1.1s ease .9s, visibility 0s linear 2s}
+#capa .frame{position:relative;height:100dvh;aspect-ratio:941/1671;max-width:100vw;overflow:hidden}
+@media (max-aspect-ratio:941/1671){#capa .frame{width:100vw;height:auto}}
+#capa .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50.5% 54.6%;
+  transition:transform 1.8s cubic-bezier(.6,.05,.3,1) .5s, filter 1.4s ease .6s}
+.seal{position:absolute;left:50.48%;top:54.64%;width:21.25%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border:0;background:none;cursor:pointer;border-radius:50%;padding:0}
+.seal img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+  transition:transform 1s cubic-bezier(.5,0,.4,1), opacity .9s ease .15s}
+.seal .l{clip-path:polygon(0 0,54% 0,46% 38%,56% 62%,47% 100%,0 100%)}
+.seal .r{clip-path:polygon(54% 0,100% 0,100% 100%,47% 100%,56% 62%,46% 38%)}
+.seal::after{content:"";position:absolute;inset:-14%;border-radius:50%;border:1.5px solid rgba(60,74,47,.45);
+  animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.seal:focus-visible{outline:2px solid var(--ink);outline-offset:8px}
+.hint{position:absolute;left:0;right:0;top:73%;text-align:center;font-style:italic;font-size:clamp(17px,4.6vw,24px);
+  color:var(--ink2);letter-spacing:.02em;text-shadow:0 0 6px var(--paper),0 0 12px var(--paper),0 0 18px var(--paper);animation:breathe 2.4s ease-in-out infinite;transition:opacity .4s}
+@keyframes breathe{50%{opacity:.45}}
+body.open .seal::after,body.open .hint{opacity:0;animation:none}
+body.open .seal .l{transform:translate(-38%,24%) rotate(-24deg);opacity:0}
+body.open .seal .r{transform:translate(38%,30%) rotate(20deg);opacity:0}
+body.open #capa .bgimg{transform:scale(2.6);filter:blur(3px) brightness(1.08)}
+body.open #capa{opacity:0;visibility:hidden}
+
+/* ---------- CONVITE ---------- */
+main{max-width:620px;margin:0 auto;padding:28px 20px 56px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1)}
+body.shown .reveal{opacity:1;transform:none}
+body.shown .d1{transition-delay:.15s} body.shown .d2{transition-delay:.4s} body.shown .d3{transition-delay:.65s}
+body.shown .d4{transition-delay:.85s} body.shown .d5{transition-delay:1.05s}
+
+.card{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(60,50,30,.08),0 18px 40px -18px rgba(60,50,30,.35)}
+.card img{display:block;width:100%;height:auto}
+.zoomhint{display:block;text-align:center;font-size:15px;font-style:italic;color:var(--muted);margin-top:10px}
+
+.names{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(46px,13vw,68px);line-height:1.1;text-align:center;margin:44px 0 6px;color:var(--ink)}
+.date{font-family:"Cormorant SC",serif;text-align:center;letter-spacing:.16em;font-size:19px;color:var(--ink2)}
+.rule{width:64px;height:1px;background:var(--line);margin:26px auto}
+
+.count{display:flex;justify-content:center;gap:10px;margin:4px 0 0}
+.count div{min-width:70px;text-align:center;padding:10px 4px 8px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.35)}
+.count b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px;line-height:1;color:var(--ink)}
+.count span{font-family:"Cormorant SC",serif;font-size:13px;letter-spacing:.14em;color:var(--muted)}
+
+.place{text-align:center;margin:36px 0 0}
+.place h2{font-family:"Cormorant SC",serif;font-weight:600;font-size:15px;letter-spacing:.24em;color:var(--muted);margin-bottom:6px}
+.place h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:25px;line-height:1.25;color:var(--ink)}
+.place p{color:var(--ink2);font-size:18px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:12px 0 0;padding:12px 20px;
+  border-radius:999px;text-decoration:none;font-family:"Cormorant SC",serif;font-weight:600;font-size:17px;letter-spacing:.14em;
+  transition:transform .15s ease, background .2s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;flex:none}
+.solid{background:var(--ink);color:#f4ece3}
+.solid:hover{background:#2f3b24}
+.ghost{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.ghost:hover{background:rgba(60,74,47,.06)}
+.small{max-width:300px;margin-left:auto;margin-right:auto;min-height:46px;font-size:15px}
+.actions{margin-top:34px}
+
+footer{text-align:center;margin-top:48px;color:var(--muted);font-size:16px;font-style:italic}
+footer .mono{font-family:"Pinyon Script",cursive;font-style:normal;font-size:40px;color:var(--ink);display:block;line-height:1}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:30;background:rgba(244,236,227,.97);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#lb.on{display:block}
+#lb img{display:block;width:180vw;max-width:none;height:auto;margin:0 auto}
+@media (min-width:900px){#lb img{width:min(1448px,96vw);margin:4vh auto}}
+#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);
+  color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+#lb .tip{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-style:italic;color:var(--muted);font-size:15px;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<section id="capa" aria-label="Envelope do convite">
+  <div class="frame">
+    <img class="bgimg" src="capa.webp" alt="Envelope com selo de cera verde e monograma MV">
+    <button class="seal" id="seal" aria-label="Abrir o convite">
+      <img class="l" src="selo.webp" alt=""><img class="r" src="selo.webp" alt="">
+    </button>
+    <div class="hint">toque no selo para abrir</div>
+  </div>
+</section>
+
+<main id="convite">
+  <button class="card reveal d1" id="openCard" aria-label="Ampliar o convite">
+    <img src="convite.webp" alt="Convite de casamento de Maria Luiza e Vinícius, sábado, 17 de abril de 2027, às 19h30, Igreja Dom Bosco, Americana, SP">
+  </button>
+  <span class="zoomhint reveal d1">toque no convite para ampliar</span>
+
+  <h1 class="names reveal d2">Maria Luiza &amp; Vinícius</h1>
+  <p class="date reveal d2">Sábado · 17 de abril de 2027 · 19h30</p>
+
+  <div class="rule reveal d3"></div>
+  <div class="count reveal d3" id="count" aria-label="Contagem regressiva">
+    <div><b id="cd">--</b><span>dias</span></div>
+    <div><b id="ch">--</b><span>horas</span></div>
+    <div><b id="cm">--</b><span>min</span></div>
+  </div>
+
+  <div class="actions reveal d4">
+    <a class="btn solid" href="https://noivos.casar.com/maluevini2027#rsvp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg>Confirmar presença</a>
+    <a class="btn ghost" href="https://noivos.casar.com/maluevini2027#presentes" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>Lista de presentes</a>
+    <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Casamento%20Maria%20Luiza%20e%20Vin%C3%ADcius&amp;dates=20270417T223000Z/20270418T030000Z&amp;location=Igreja%20Dom%20Bosco%2C%20Rua%20Dom%20Bosco%2C%2060%2C%20Vila%20Santa%20Catarina%2C%20Americana%20-%20SP&amp;details=Cerim%C3%B4nia%20%C3%A0s%2019h30%20na%20Igreja%20Dom%20Bosco.%20Recep%C3%A7%C3%A3o%20no%20Parque%20de%20Eventos%20CCA%20-%20Palco%20Festa%20do%20Pe%C3%A3o.%20https%3A%2F%2Fnoivos.casar.com%2Fmaluevini2027" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Salvar na agenda</a>
+  </div>
+
+  <section class="place reveal d5">
+    <h2>Cerimônia</h2>
+    <h3>Igreja Dom Bosco</h3>
+    <p>Rua Dom Bosco, 60 · Vila Santa Catarina<br>Americana · SP · 19h30</p>
+    <a class="btn ghost small" href="https://www.google.com/maps/search/?api=1&amp;query=Igreja%20Dom%20Bosco%2C%20Rua%20Dom%20Bosco%2C%2060%2C%20Vila%20Santa%20Catarina%2C%20Americana%20-%20SP" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a>
+  </section>
+
+  <section class="place reveal d5">
+    <h2>Recepção</h2>
+    <h3>Parque de Eventos CCA</h3>
+    <p>Palco Festa do Peão<br>Americana · SP · após a cerimônia</p>
+    <a class="btn ghost small" href="https://www.google.com/maps/search/?api=1&amp;query=Parque%20de%20Eventos%20CCA%20Americana%20SP" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a>
+  </section>
+
+  <div class="rule"></div>
+  <a class="btn ghost small" href="https://noivos.casar.com/maluevini2027" target="_blank" rel="noopener">Visite nosso site</a>
+
+  <footer>
+    <span class="mono">M &amp; V</span>
+    Esperamos você para celebrar conosco.
+  </footer>
+</main>
+
+<div id="lb" role="dialog" aria-label="Convite ampliado">
+  <button id="lbClose" aria-label="Fechar">&times;</button>
+  <img src="convite.webp" alt="Convite ampliado">
+  <div class="tip">arraste para ler</div>
+</div>
+
+<script>
+(function(){
+  var b=document.body, seal=document.getElementById('seal');
+  function abrir(){
+    if(b.classList.contains('open')) return;
+    b.classList.add('open');
+    setTimeout(function(){ b.classList.remove('locked'); b.classList.add('shown'); window.scrollTo(0,0); },1500);
+  }
+  seal.addEventListener('click',abrir);
+  // quem volta pelo link com #convite pula o envelope
+  if(location.hash==='#convite'){ b.classList.add('open','shown'); b.classList.remove('locked'); }
+
+  // contagem regressiva ate 17/04/2027 19h30 (horario de Brasilia, UTC-3)
+  var alvo=Date.UTC(2027,3,17,22,30,0);
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var ms=Math.max(0,alvo-Date.now()), m=Math.floor(ms/6e4);
+    document.getElementById('cd').textContent=Math.floor(m/1440);
+    document.getElementById('ch').textContent=pad(Math.floor(m/60)%24);
+    document.getElementById('cm').textContent=pad(m%60);
+  }
+  tick(); setInterval(tick,30000);
+
+  var lb=document.getElementById('lb');
+  document.getElementById('openCard').addEventListener('click',function(){
+    lb.classList.add('on'); var i=lb.querySelector('img');
+    lb.scrollLeft=(i.offsetWidth-lb.clientWidth)/2;
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){ lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
